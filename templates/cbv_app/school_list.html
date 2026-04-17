@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+
+{% extends 'cbv_app/cbv_app_base.html' %}
+{% block DynSec %}
+  <h2 class="display-2">School List</h2>
+  <h3>Welcome {{ request.session.ses_uname }}!</h3>
+  <div class="list-group">
+  {% for item in school_list %}
+    <a href="school={{item.id}}" class="list-group-item list-group-item-action list-group-item-dark">
+      {{item.id}}. {{item.name}} 
+    </a>
+  {% endfor %}
+  </div>
+
+{% endblock %}

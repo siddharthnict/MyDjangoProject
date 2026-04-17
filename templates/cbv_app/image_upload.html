@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+
+{% extends 'cbv_app/cbv_app_base.html' %}
+{% block DynSec %}
+  <h2 class="display-2">Image Upload</h2>
+
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <table class="table">
+        {{form.as_table}}
+    </table>
+    <button type="submit" class="btn btn-primary">Upload</button>
+  </form>
+
+  <hr>
+
+  {% if successmsg %}
+    <p class="alert alert-success">{{successmsg}}</p>
+  {% endif %}
+{% endblock %}

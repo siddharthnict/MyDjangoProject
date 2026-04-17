@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+
+{% extends 'cbv_app/cbv_app_base.html' %}
+{% block DynSec %}
+  <h3 class="display-3">School Delete Confirmation Page</h3>
+  <p>
+    Are you sure you want to delete the record of School -> 
+    <strong>{{school.name}}</strong>?
+  </p>
+  <form method="post">
+    {% csrf_token %}
+    <button
+        type="submit"
+        class="btn btn-danger btn-sm">Yes</button>
+    <a href="school_list" class="btn btn-success btn-sm">No</a>
+  </form>
+
+{% endblock %}
+
+

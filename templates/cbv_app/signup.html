@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+
+{% extends 'cbv_app/cbv_app_base.html' %}
+{% comment %} load widget tweaks {% endcomment %}
+{% load widget_tweaks %}
+{% block DynSec %}
+  <h2 class="display-2">Sign up Page</h2>
+
+  {% comment %} old form style {% endcomment %}
+  {% comment %} <form method="post">
+    {% csrf_token %}
+    
+    {{userform.as_p}}
+    {{userprofileinfoform.as_p}}
+
+    <button type="submit" class="btn btn-dark">Signup</button>
+  </form> {% endcomment %}
+
+  {% comment %} show success message {% endcomment %}
+  {% if msgsuccess %}
+  <p class="alert alert-success">{{msgsuccess}}</p>
+  {% endif %}
+
+  {% comment %} show error message {% endcomment %}
+  {% if msgerror %}
+  <p class="alert alert-danger">{{msgerror}}</p>
+  {% endif %}
+
+  {% comment %} new form style using widget tweaks {% endcomment %}
+  <form method="post">
+    {% csrf_token %}
+
+    {% comment %} traverse all the visible fields of the userform {% endcomment %}
+    {% for field in userform.visible_fields %}
+    <div class="mb-3">
+      <label class="form-label">{{ field.label_tag }}</label>
+      {% render_field field class="form-control" placeholder=field.name %}
+    </div>
+    {% endfor %}
+
+    {% comment %} traverse all the visible fields of the userprofileinfoform {% endcomment %}
+    {% for field in userprofileinfoform.visible_fields %}
+    <div class="mb-3">
+      <label class="form-label">{{ field.label_tag }}</label>
+      {% render_field field class="form-control" placeholder=field.name %}
+    </div>
+    {% endfor %}
+
+    <button type="submit" class="btn btn-dark">Signup</button>
+  </form>
+  
+{% endblock %}

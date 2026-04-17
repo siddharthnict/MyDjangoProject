@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+
+{% extends 'cbv_app/cbv_app_base.html' %}
+{% block DynSec %}
+  <h2 class="display-2">Fetch Comments from API</h2>
+
+  {% comment %} traverse the list received from view {% endcomment %}
+  {% for item in comments %}
+    <div class="card" style="width: 18rem;">
+        <div class="card-body">
+            <h5 class="card-title">{{ item.user.fullName }}</h5>
+            <h6 class="card-subtitle mb-2 text-body-secondary">Likes: {{ item.likes }}</h6>
+            <p class="card-text">{{ item.body }}</p>
+        </div>
+    </div>
+  {% endfor %}
+  
+{% endblock %}

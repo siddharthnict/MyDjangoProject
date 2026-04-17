@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    {% load bootstrap5 %} 
+    {% bootstrap_css %} 
+    {% bootstrap_javascript %}
+</head>
+<body>
+    <div class="container">
+        <h2 class="display-2">Insert a new customer</h2>
+
+        <form method="post">
+            {% csrf_token %}
+            <table class="table">
+                {{form1.as_table}}
+            </table>
+            <button type="submit" class="btn btn-primary">Insert</button>
+        </form>
+
+        <hr>
+
+        {% comment %}  display the successmsg if it exists {% endcomment %}
+        {% if successmsg %}
+            <p class="alert alert-success">{{successmsg}}</p>
+        {% endif %}
+
+        {% comment %}  display the errormsg if it exists {% endcomment %}
+        {% if errormsg %}
+            <p class="alert alert-danger">{{errormsg}}</p>
+        {% endif %}
+
+    </div>
+</body>
+</html>

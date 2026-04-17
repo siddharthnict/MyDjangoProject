@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+
+{% extends 'cbv_app/cbv_app_base.html' %}
+{% block DynSec %}
+  <h2 class="display-2">Update School Record:</h2>
+
+  <form method="post">
+    {% csrf_token %}
+    <table class="table">
+        {{form.as_table}}
+    </table>
+    <button type="submit" class="btn btn-primary">Update</button>
+  </form>
+
+{% endblock %}

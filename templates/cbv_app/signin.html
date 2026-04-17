@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+
+{% extends 'cbv_app/cbv_app_base.html' %}
+{% block DynSec %}
+  <h2 class="display-2">Sign in Page</h2>
+  <form method="post">
+    
+    {% csrf_token %}
+
+    <div class="mb-3">
+      <label for="fusername" class="form-label">Enter Username</label>
+      <input type="text" class="form-control" id="fusername" name="fusername" placeholder="username" value={{ cookie_key_uname }}>
+    </div>
+    <div class="mb-3">
+      <label for="fpassword" class="form-label">Enter Password</label>
+      <input type="password" class="form-control" id="fpassword" name="fpassword" placeholder="password" value={{ cookie_key_pass }}>
+    </div>
+    <div class="form-check"> 
+      <input class="form-check-input" type="checkbox" value="RememberMe" id="chk" name="chk"> 
+      <label class="form-check-label" for="chk"> 
+        Remember Me on this browser (device) 
+      </label> 
+    </div>
+
+    <button type="submit" class="btn btn-dark">Signin</button>
+
+  </form>
+  <br>
+  {% if msg %}
+    <p class="alert alert-danger">{{msg}}</p>
+  {% endif %}
+{% endblock %}

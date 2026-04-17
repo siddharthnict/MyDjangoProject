@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+
+{% extends 'cbv_app/cbv_app_base.html' %}
+{% block DynSec %}
+  <h2 class="display-2">All Images</h2>
+
+  {% comment %} traverse the list {% endcomment %}
+  {% for item in all_pictures %}
+    <div class="card" style="width: 18rem;">
+        <a href="{{ item.img.url }}" target="_blank">
+            <img src="{{ item.img.url }}" class="card-img-top" alt="{{item.name}}">
+        </a>
+        <div class="card-body">
+            <p class="card-text">{{item.name}}</p>
+        </div>
+    </div>
+  {% endfor %}
+{% endblock %}

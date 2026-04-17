@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+
+{% extends 'cbv_app/cbv_app_base.html' %}
+{% block DynSec %}
+  <h2 class="display-2">School Detail</h2>
+
+  <div class="card">
+    <h5 class="card-header">{{school_item_list.name}}</h5>
+    <div class="card-body">
+      <h5 class="card-title">ID: {{school_item_list.id}}</h5>
+      <p class="card-text">Principal: {{school_item_list.principal}}</p>
+      <p class="card-text">Location: {{school_item_list.location}}</p>
+
+      <a 
+        href="update={{ school_item_list.id }}" 
+        class="btn btn-info">
+          Update
+      </a>
+      
+      <a 
+        href="delete={{ school_item_list.id }}" 
+        class="btn btn-danger">
+          Delete
+      </a>
+    </div>
+  </div>
+
+{% endblock %}
+
+

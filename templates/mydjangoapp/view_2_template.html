@@ -1,0 +1,21 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class='back1'>
+    <h1>View 2's Template file</h1>
+    <p>Name: {{key_data1}}</p>
+    <p>Email: {{key_data2}}</p>
+    <a href='{% static "documents/adm.pdf" %}' target='_blank'>Download school admission form</a>
+    <img src='{% static "images/screenshot1.png" %}'/>
+    <p>
+        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Similique rerum reprehenderit quia corrupti, quod libero omnis ut a eum minima explicabo distinctio sit, labore culpa inventore facere! Quibusdam doloremque dicta delectus perspiciatis quisquam repudiandae nam numquam. Accusantium impedit eos unde consectetur at labore atque dolorem, totam voluptas ex dolorum facilis itaque sit cupiditate a quibusdam commodi libero est 
+    </p>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>template_django_form_1.html</h1>
+
+    <form method="post">
+        {% comment %} Cross Site Request Forgery {% endcomment %} 
+        {% csrf_token %}
+
+        {% comment %} inline form {% endcomment %}
+        {% comment %} {{form1}} {% endcomment %}
+
+
+        {% comment %} table form {% endcomment %}
+        {% comment %} 
+        <table>
+            {{form1.as_table}}
+        </table> 
+        {% endcomment %}
+
+        {% comment %} as unordered list {% endcomment %}
+        {% comment %} 
+        <ul>
+            {{form1.as_ul}}
+        </ul> 
+        {% endcomment %}
+
+        {% comment %} as paragraph {% endcomment %}
+        {% comment %} {{form1.as_p}} {% endcomment %}
+
+        {% comment %} individual form field rendering {% endcomment %}
+        <div>
+            Enter Amount in INR: 
+            {{form1.input_amount_inr}}
+        </div>
+        <br>
+        <div>
+            Enter Target Currency Name:
+            {{form1.input_target_currency}}
+        </div>
+
+        {% comment %} Submit Button {% endcomment %}
+        <div>
+            <button type="submit">Submit Form</button>
+        </div>
+    </form>
+
+    <hr>
+
+    {% comment %}  display the captured data if it exists {% endcomment %}
+    {% if targetamt %}
+        <p>
+            <strong>INR {{amtinr}} in Currency <strong>{{targetcur}}</strong> = 
+            <strong>{{targetamt}}</strong>
+        </p>
+    {% endif %}
+</body>
+</html>
